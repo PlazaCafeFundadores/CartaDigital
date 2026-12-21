@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#192927" />
+  <meta name="description" content="Carta digital interactiva de Plaza Café · Café 100% Colombiano · C.C. Fundadores, Manizales." />
+  <title>Plaza Café · Carta Digital</title>
+
+  <!-- Tipografía Editorial Vintage Café -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Paleta oficial de Plaza Café */
+      --bg-table: #192927;
+      --bg-table-deep: #101B19;
+      --paper-light: #F7F1E7;
+      --paper-base: #F2E9DB;
+      --paper-edge: #E3D6C1;
+      --paper-border: #D2C2A8;
+      --ink-dark: #1B1816;
+      --ink-body: #3A332E;
+      --ink-muted: #6F645B;
+      --teal: #2A504A;
+      --teal-dark: #1F3D38;
+      --teal-soft: rgba(42, 80, 74, 0.10);
+      --terracotta: #8F5238;
+      --terracotta-soft: rgba(143, 82, 56, 0.12);
+      --gold: #B68A4C;
+      --gold-soft: rgba(182, 138, 76, 0.18);
+
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --topbar-h: 54px;
+      --tabs-h: 44px;
+      --radius-card: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink-dark);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(42, 80, 74, 0.45), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(143, 82, 56, 0.28), transparent 50%),
+        linear-gradient(160deg, var(--bg-table) 0%, var(--bg-table-deep) 100%);
+      background-attachment: fixed;
+    }
+
+    /* Cabecera fija superior */
+    .sticky-chrome {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      background: rgba(16, 27, 25, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(242, 233, 219, 0.10);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-mini-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(182, 138, 76, 0.65);
+      background: #1B1816;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-mini-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-mini-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--paper-light);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-mini-sub {
+      font-size: 10.5px;
+      color: rgba(242, 233, 219, 0.68);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 233, 219, 0.22);
+      background: rgba(242, 233, 219, 0.08);
+      color: var(--paper-light);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn:hover {
+      background: rgba(242, 233, 219, 0.16);
+      border-color: rgba(182, 138, 76, 0.6);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Índice rápido de secciones (pestañas deslizables) */
+    .tabs-bar {
+      height: var(--tabs-h);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(16, 27, 25, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(242, 233, 219, 0.08);
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-pill {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 233, 219, 0.18);
+      background: rgba(242, 233, 219, 0.06);
+      color: rgba(247, 241, 231, 0.78);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .tab-pill.active {
+      background: var(--paper-light);
+      color: var(--teal-dark);
+      border-color: var(--paper-light);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Contenedor vertical principal */
+    .menu-stream {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 12px calc(32px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Tarjeta editorial con estética de papel artesanal */
+    .paper-card {
+      position: relative;
+      border-radius: var(--radius-card);
+      background:
+        radial-gradient(circle at 85% 12%, rgba(182, 138, 76, 0.07), transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(42, 80, 74, 0.06), transparent 45%),
+        linear-gradient(180deg, var(--paper-light) 0%, var(--paper-base) 100%);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.42),
+        0 2px 8px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+      scroll-margin-top: calc(var(--topbar-h) + var(--tabs-h) + 12px);
+    }
+
+    .paper-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image: radial-gradient(rgba(111, 100, 91, 0.22) 0.55px, transparent 0.55px);
+      background-size: 16px 16px;
+      z-index: 0;
+    }
+
+    .page-frame {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(182, 138, 76, 0.34);
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 2;
+      padding: 18px 18px 20px;
+    }
+
+    /* PORTADA (Hero vertical) */
+    .cover-card {
+      min-height: calc(100dvh - var(--topbar-h) - var(--tabs-h) - 28px);
+      max-height: 760px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-card .card-inner {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      text-align: center;
+      padding: 28px 18px 34px;
+      gap: 14px;
+    }
+
+    .cover-logo-ring {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(145deg, var(--gold), var(--terracotta));
+      box-shadow:
+        0 14px 32px rgba(27, 24, 22, 0.22),
+        0 0 0 6px rgba(182, 138, 76, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-logo-ring svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      line-height: 1.1;
+      letter-spacing: 0.3px;
+    }
+
+    .cover-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 72%;
+      margin: 8px auto;
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .cover-ornament::before,
+    .cover-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .cover-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--terracotta);
+      max-width: 280px;
+      line-height: 1.4;
+      margin: 0 auto;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 12px;
+      font-size: 11.5px;
+      color: var(--ink-dark);
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .cover-cta {
+      width: 100%;
+      max-width: 260px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: var(--paper-light);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(31, 61, 56, 0.34);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .cover-cta:active {
+      transform: scale(0.97);
+    }
+
+    .swipe-hint {
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      pointer-events: none;
+      user-select: none;
+      animation: nudgeY 2.2s ease-in-out infinite;
+    }
+
+    @keyframes nudgeY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* Bloques de categoría y productos */
+    .section-block + .section-block {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(42, 80, 74, 0.14);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid rgba(42, 80, 74, 0.22);
+    }
+
+    .section-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(247, 241, 231, 0.72);
+      border: 1.25px solid rgba(27, 24, 22, 0.28);
+      color: #1B1816;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-icon svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      stroke: #1B1816;
+    }
+
+    .inline-ico {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: -2px;
+      flex-shrink: 0;
+      stroke: #1B1816;
+    }
+
+    .section-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.15;
+    }
+
+    .section-subtitle {
+      font-size: 11.8px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Lista de ítems de menú */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .menu-item {
+      padding: 9px 6px;
+      border-bottom: 1px dashed rgba(111, 100, 91, 0.24);
+      border-radius: 6px;
+      scroll-margin-top: calc(var(--topbar-h) + var(--tabs-h) + 80px);
+      transition: background 0.18s;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item.highlight {
+      background: linear-gradient(90deg, rgba(182, 138, 76, 0.14), rgba(182, 138, 76, 0.03));
+      border-left: 3px solid var(--gold);
+      padding-left: 10px;
+      margin: 3px 0;
+      border-bottom: 1px solid rgba(182, 138, 76, 0.25);
+    }
+
+    .menu-item.flash-match {
+      animation: flashHighlight 1.6s ease;
+    }
+
+    @keyframes flashHighlight {
+      0%, 100% { background: transparent; }
+      25%, 70% { background: rgba(42, 80, 74, 0.22); }
+    }
+
+    .item-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-name-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.25;
+    }
+
+    .item-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      border: 1px solid rgba(143, 82, 56, 0.25);
+    }
+
+    .item-dots {
+      flex: 1;
+      border-bottom: 1.5px dotted rgba(111, 100, 91, 0.35);
+      min-width: 14px;
+      transform: translateY(-3px);
+    }
+
+    .item-price {
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--terracotta);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.2px;
+    }
+
+    .item-desc {
+      font-size: 12.4px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+
+    /* Variantes de precio */
+    .item-variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .variant-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(42, 80, 74, 0.08);
+      border: 1px solid rgba(42, 80, 74, 0.18);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+
+    .variant-chip span {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* Cierre / Info */
+    .backcover-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 12px 6px 8px;
+    }
+
+    .backcover-logo {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .backcover-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .backcover-text {
+      font-size: 13.5px;
+      color: var(--ink-body);
+      max-width: 300px;
+      line-height: 1.55;
+    }
+
+    .info-card {
+      width: 100%;
+      max-width: 320px;
+      background: rgba(247, 241, 231, 0.72);
+      border: 1.25px solid rgba(27, 24, 22, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--ink-body);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-card strong {
+      color: var(--ink-dark);
+    }
+
+    .btn-outline {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--teal);
+      background: transparent;
+      color: var(--teal-dark);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--teal);
+      color: var(--paper-light);
+    }
+
+    /* Botón flotante para volver arriba */
+    .btn-to-top {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 28;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(182, 138, 76, 0.55);
+      background: rgba(31, 61, 56, 0.94);
+      color: var(--paper-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .btn-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn-to-top:active {
+      transform: scale(0.94);
+    }
+
+    /* Modal de Búsqueda Rápida */
+    .search-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(12, 20, 19, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .search-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .search-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 82dvh;
+      background: var(--paper-light);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin-top: 24px;
+      border: 1px solid var(--paper-border);
+    }
+
+    .search-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--paper-border);
+      background: #FFFDF9;
+    }
+
+    .search-input-row input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--ink-dark);
+    }
+
+    .search-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.25px solid rgba(27, 24, 22, 0.22);
+      background: rgba(247, 241, 231, 0.72);
+      color: #1B1816;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-results {
+      overflow-y: auto;
+      padding: 8px 12px 14px;
+      flex: 1;
+    }
+
+    .search-empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    .search-hit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      border-bottom: 1px dashed rgba(111, 100, 91, 0.22);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .search-hit:hover {
+      background: rgba(42, 80, 74, 0.08);
+    }
+
+    .search-hit-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal);
+      letter-spacing: 0.6px;
+    }
+
+    .search-hit-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .search-hit-desc {
+      font-size: 11.8px;
+      color: var(--ink-muted);
+    }
+
+    .search-hit-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--terracotta);
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .menu-stream {
+        padding: 20px 18px 48px;
+        gap: 22px;
+      }
+      .card-inner {
+        padding: 24px 26px 26px;
+      }
+      .tabs-bar {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .cover-logo-ring {
+        width: 152px;
+        height: 152px;
+      }
+      .cover-title {
+        font-size: 26px;
+      }
+      .item-name, .item-price {
+        font-size: 13.8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabecera fija -->
+  <div class="sticky-chrome">
+    <header class="topbar">
+      <div class="brand-mini" id="btnHome" title="Volver al inicio">
+        <div class="brand-mini-seal" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <circle cx="18" cy="18" r="16" fill="#1B1816" stroke="#F7F1E7" stroke-width="1.2" />
+            <text x="18" y="21.5" text-anchor="middle" fill="#F7F1E7" font-family="'Playfair Display', Georgia, serif" font-size="11.5" font-weight="700">PC</text>
+          </svg>
+        </div>
+        <div class="brand-mini-text">
+          <span class="brand-mini-title">Plaza Café</span>
+          <span class="brand-mini-sub">C.C. Fundadores · Desde 2006</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnOpenSearch" type="button" aria-label="Buscar en la carta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Buscar</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs-bar" id="tabsBar" aria-label="Secciones de la carta"></nav>
+  </div>
+
+  <!-- Flujo vertical continuo de la carta -->
+  <main class="menu-stream" id="menuStream"></main>
+
+  <!-- Botón flotante para volver arriba -->
+  <button class="btn-to-top" id="btnToTop" type="button" aria-label="Volver arriba">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- Modal de Buscador -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Buscar productos">
+    <div class="search-panel">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Buscar café, torta, granizado, cóctel..." autocomplete="off" />
+        <button class="search-close" id="btnCloseSearch" type="button" aria-label="Cerrar buscador">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+      EMBLEMA CIRCULAR VINTAGE EN SVG (NEGRO #1B1816 / CREMA #F7F1E7)
+      ===================================================================== */
+    function renderSealSVG(uid) {
+      return `
+        <svg viewBox="0 0 240 240" role="img" aria-label="Emblema oficial Plaza Café">
+          <defs>
+            <path id="topArc-${uid}" d="M 38,120 A 82,82 0 1,1 202,120" />
+            <path id="bottomArc-${uid}" d="M 44,126 A 76,76 0 0,0 196,126" />
+          </defs>
+          <circle cx="120" cy="120" r="116" fill="#1B1816" />
+          <circle cx="120" cy="120" r="108" fill="none" stroke="#F7F1E7" stroke-width="2" />
+          <circle cx="120" cy="120" r="102" fill="none" stroke="#F7F1E7" stroke-width="0.9" opacity="0.85" />
+
+          <text fill="#F7F1E7" font-family="'Playfair Display', Georgia, serif" font-size="14" font-weight="700" letter-spacing="1.1">
+            <textPath href="#topArc-${uid}" startOffset="50%" text-anchor="middle">Café 100% Colombiano</textPath>
+          </text>
+
+          <text fill="#F7F1E7" font-family="'Playfair Display', Georgia, serif" font-size="14.5" font-weight="600" letter-spacing="2">
+            <textPath href="#bottomArc-${uid}" startOffset="50%" text-anchor="middle">Desde 2006</textPath>
+          </text>
+
+          <g transform="translate(0, 2)">
+            <path
+              d="M 26,95 L 92,95 C 97,95 101,81 120,81 C 139,81 143,95 148,95 L 214,95 C 218,95 220,101 220,118 C 220,135 218,141 214,141 L 148,141 C 143,141 139,155 120,155 C 101,155 97,141 92,141 L 26,141 C 22,141 20,135 20,118 C 20,101 22,95 26,95 Z"
+              fill="#1B1816" stroke="#F7F1E7" stroke-width="2"
+            />
+            <path
+              d="M 31,100 L 95,100 C 100,100 104,87 120,87 C 136,87 140,100 145,100 L 209,100 C 212,100 214,105 214,118 C 214,131 212,136 209,136 L 145,136 C 140,136 136,149 120,149 C 104,149 100,136 95,136 L 31,136 C 28,136 26,131 26,118 C 26,105 28,100 31,100 Z"
+              fill="none" stroke="#B68A4C" stroke-width="1" opacity="0.9"
+            />
+            <text x="120" y="128" text-anchor="middle" fill="#F7F1E7" font-family="'Playfair Display', Georgia, serif" font-size="31" font-weight="800" letter-spacing="0.4">
+              Plaza Café
+            </text>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* =====================================================================
+      ICONOGRAFÍA VECTORIAL SVG MINIMALISTA EN NEGRO (#1B1816) — CERO EMOJIS
+      ===================================================================== */
+    const ICONS = {
+      pin: `<svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>`,
+      swipe: `<svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7l4-4 4 4"/><path d="M8 17l4 4 4-4"/></svg>`,
+      arrowRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>`,
+      refresh: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`,
+      coffee: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1.5a3 3 0 0 1 0 6H17"/><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M7 2.5v2.5"/><path d="M10.5 2.5v2.5"/><path d="M14 2.5v2.5"/></svg>`,
+      liqueur: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-1.5 14a3 3 0 0 1-3 2.7h-5a3 3 0 0 1-3-2.7L5 4Z"/><path d="M6 12h12"/><path d="M9.5 15.5h5"/></svg>`,
+      icedCoffee: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.5 13a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 7Z"/><path d="M5 7h14"/><path d="M14 3l-1.5 4"/><rect x="9" y="10.5" width="3.2" height="3.2" rx="0.6" transform="rotate(-12 9 10.5)"/><rect x="12.5" y="14" width="3" height="3" rx="0.6" transform="rotate(14 12.5 14)"/></svg>`,
+      hotDrink: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5Z"/><path d="M17 12h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M6.5 7.5c0-1.5 1.2-2 1.2-3.5"/><path d="M10.5 7.5c0-1.5 1.2-2 1.2-3.5"/><path d="M14.5 7.5c0-1.5 1.2-2 1.2-3.5"/></svg>`,
+      refreshing: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10l-1.2 12a2 2 0 0 1-2 1.8h-3.6a2 2 0 0 1-2-1.8L7 8Z"/><path d="M12 8l2.5-5H17"/><path d="M16.8 6.5a3.5 3.5 0 1 1-2.5 4.8"/></svg>`,
+      frappe: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h10l-1.4 10.2a2 2 0 0 1-2 1.8h-3.2a2 2 0 0 1-2-1.8L7 10Z"/><path d="M6 10a6 6 0 0 1 12 0"/><path d="M12 4V2l3-1"/><path d="M8.5 14h7"/></svg>`,
+      bakery: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 13.11l5.79-3.21c1.89-1.05 4.79 1.78 3.71 3.71l-3.22 5.81C8.8 23.16.79 15.23 4.6 13.11Z"/><path d="M10.5 9.5L12 2.29C12.3 1.4 13.7 1.4 14 2.3l1.5 7.2"/><path d="M14.5 13.5l7.2 1.5c.9.3.9 1.7 0 2l-7.2 1.5"/><path d="M12.5 11.5l6.2-4.2c.8-.5 1.8.5 1.3 1.3l-4.2 6.2"/></svg>`,
+      icecream: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11a5 5 0 0 1 10 0"/><path d="M5.5 11h13l-1.8 5.2a4.5 4.5 0 0 1-4.2 3h-1a4.5 4.5 0 0 1-4.2-3L5.5 11Z"/><path d="M12 19.2V22"/><path d="M8.5 22h7"/></svg>`,
+      beer: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M5 8h12v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8Z"/><path d="M5 8a3 3 0 0 1 2.4-2.9A3.5 3.5 0 0 1 14 4.3 3 3 0 0 1 17 8"/><path d="M9 12v5"/><path d="M13 12v5"/></svg>`,
+      cocktail: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-7 8.5L5 4Z"/><path d="M12 12.5V21"/><path d="M8 21h8"/><path d="M8.2 7.5h7.6"/></svg>`
+    };
+
+    /* =====================================================================
+      DATOS DE LA CARTA DE PLAZA CAFÉ (10 SECCIONES · 90 PRODUCTOS)
+      ===================================================================== */
+    const MENU_PAGES = [
+      { id: "portada", tab: "Portada", type: "cover" },
+      {
+        id: "cafes",
+        tab: "Cafés",
+        type: "menu",
+        sections: [
+          {
+            title: "Cafés Calientes",
+            subtitle: "Café 100% Colombiano preparado al instante",
+            icon: "coffee",
+            items: [
+              { name: "Espresso", price: "$6.900" },
+              { name: "Macchiato", price: "$8.200", desc: "Café, leche cremada y espumada" },
+              { name: "Macchiato Especial", price: "$8.900", desc: "Con leche condensada o chantilly" },
+              { name: "Cappuccino", price: "$9.600", badge: "Clásico", highlight: true },
+              { name: "Cappuccino Vienés", price: "$9.600", desc: "Con crema chantilly" },
+              { name: "Cappuccino Vainilla", price: "$8.200" },
+              { name: "Café Vainilla", price: "$7.500" },
+              { name: "Americano Grande", price: "$8.700" },
+              { name: "Americano Pequeño", price: "$10.200" },
+              { name: "Latte Grande", price: "$10.200" },
+              { name: "Latte Pequeño", price: "$7.800" },
+              { name: "Latte Vainilla", price: "$7.600" },
+              { name: "Miluccino", price: "$6.200", desc: "Cappuccino con Milo" },
+              { name: "Mocaccino", price: "$10.200", desc: "Café, chocolate y leche espumada" },
+              { name: "Café Moka", price: "$10.800", desc: "Con chocolate, leche y chantilly" },
+              { name: "Café Vienés", price: "$8.800", desc: "Con crema chantilly" },
+              { name: "Café del Campo", price: "$8.600" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cafes-especiales",
+        tab: "Licor & Fríos",
+        type: "menu",
+        sections: [
+          {
+            title: "Cafés con Licor",
+            subtitle: "El equilibrio perfecto entre café y destilados",
+            icon: "liqueur",
+            items: [
+              { name: "Cappuccino con Licor", price: "$16.600", desc: "Con brandy, whisky, amaretto, Baileys, ron o Cheers" },
+              { name: "Café Manizaleño", price: "$13.200", desc: "Con aguardiente, ron y miel", badge: "De la casa", highlight: true },
+              { name: "Carajillo", price: "$15.200", desc: "Café con brandy, whisky, amaretto, Baileys, ron o Cheers" }
+            ]
+          },
+          {
+            title: "Cafés Fríos",
+            subtitle: "Refrescantes con todo el aroma del espresso",
+            icon: "icedCoffee",
+            items: [
+              { name: "Americano Frío", price: "$8.200", desc: "Café espresso y hielo" },
+              { name: "Moka Frío", price: "$12.500", desc: "Café, chocolate, leche y hielo" },
+              { name: "Latte Frío", price: "$11.200", desc: "Espresso, leche y hielo" },
+              { name: "Frappé", price: "$13.500", desc: "Café frío batido con hielo", badge: "Favorito", highlight: true }
+            ]
+          }
+        ]
+      },
+      {
+        id: "bebidas",
+        tab: "Calientes & Frías",
+        type: "menu",
+        sections: [
+          {
+            title: "Bebidas Calientes",
+            subtitle: "Tradicionales y reconfortantes",
+            icon: "hotDrink",
+            items: [
+              { name: "Milo", price: "$9.200" },
+              { name: "Chocolate", price: "$8.500" },
+              { name: "Chocolate con Masmelos", price: "$9.400" },
+              { name: "Aromática Natural", price: "$7.500", desc: "Frutos rojos o frutos secos" },
+              { name: "Aromática de Sobre", price: "$5.200" },
+              { name: "Té en Leche", price: "$6.500" },
+              { name: "Té Chai", price: "$9.600" },
+              { name: "Colada de Maizena", price: "$8.500" }
+            ]
+          },
+          {
+            title: "Refrescantes",
+            subtitle: "Limonadas, jugos naturales y bebidas frías",
+            icon: "refreshing",
+            items: [
+              { name: "Milo Frío", price: "$11.200" },
+              { name: "Té Chai Frío", price: "$11.200" },
+              { name: "Limonada de Coco", price: "$11.500", badge: "Popular", highlight: true },
+              { name: "Limonada Natural", price: "$9.200" },
+              { name: "Tamarindo Michelada", price: "$10.200" },
+              {
+                name: "Jugos Naturales",
+                desc: "Guanábana, fresa, mora, mango, lulo o maracuyá",
+                variants: [
+                  { label: "En Agua", price: "$8.200" },
+                  { label: "En Leche", price: "$8.600" }
+                ]
+              },
+              { name: "Jugos Combinados", price: "$9.200", desc: "Maracuyá con mango o mora con fresa" },
+              { name: "Té Hatsu", price: "$9.400" },
+              { name: "Soda Hatsu", price: "$8.200" },
+              { name: "Coca-Cola", price: "$6.200" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "granizados",
+        tab: "Granizados",
+        type: "menu",
+        sections: [
+          {
+            title: "Granizados & Malteadas",
+            subtitle: "Cremosos, frutales y con opción de licor",
+            icon: "frappe",
+            items: [
+              { name: "Glaciar", price: "$13.200", desc: "Combinación de malteada y granizado de fruta", badge: "Especial", highlight: true },
+              { name: "Granizado de Café", price: "$12.400" },
+              { name: "Granizado de Milo", price: "$12.900" },
+              { name: "Granizado de Fruta", price: "$11.500" },
+              { name: "Granizado con Licor", price: "$17.400", desc: "Amaretto, brandy, whisky, ron, Baileys o Cheers" },
+              { name: "Malteada Tradicional", price: "$16.500", desc: "Milo, vainilla, chocolate o frutos del bosque" },
+              { name: "Malteada Especial", price: "$17.800", desc: "Oreo, brownie o café" },
+              { name: "Malteada con Licor", price: "$19.500", desc: "Amaretto, brandy, whisky, ron, Baileys o Cheers" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "panaderia",
+        tab: "Panadería",
+        type: "menu",
+        sections: [
+          {
+            title: "Panadería & Pastelería",
+            subtitle: "El acompañamiento ideal para tu café",
+            icon: "bakery",
+            items: [
+              { name: "Torta de Piña", price: "$10.200" },
+              { name: "Torta de Chocolate", price: "$10.400" },
+              { name: "Torta de Nuez", price: "$10.200" },
+              { name: "Torta Casera", price: "$10.200" },
+              { name: "Torta de Zanahoria", price: "$10.200", desc: "Con queso" },
+              { name: "Torta de Pan", price: "$10.200" },
+              { name: "Postres", price: "$10.600", desc: "Cheesecake, pie de limón o maracuyá, genovesa y tiramisú", badge: "Variedad", highlight: true },
+              { name: "Tortas Frías", price: "$10.600", desc: "Zanahoria, amapola, maracuyá y café moka" },
+              { name: "Croissant de Mantequilla", price: "$7.500" },
+              { name: "Croissant de Jamón y Queso", price: "$7.800" },
+              { name: "Pastel de Pollo", price: "$7.800" },
+              { name: "Almojábana", price: "$5.600" },
+              { name: "Dedito de Queso", price: "$7.200" },
+              { name: "Rollo de Canela", price: "$7.200" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "helados",
+        tab: "Helados",
+        type: "menu",
+        sections: [
+          {
+            title: "Helados",
+            subtitle: "Copas generosas y clásicos con helado de vainilla",
+            icon: "icecream",
+            items: [
+              { name: "Affogato", price: "$13.800", desc: "Café espresso y bola de helado de vainilla", badge: "Clásico", highlight: true },
+              { name: "Copa Tentación", price: "$15.800", desc: "Helado de vainilla, duraznos, nueces, chantilly y salsa de chocolate" },
+              { name: "Copa Ilusión", price: "$15.800", desc: "Helado de vainilla, M&M's, chantilly y salsa de chocolate" },
+              { name: "Copa Capricho", price: "$15.800", desc: "Helado de vainilla, brownie, chantilly, barquillo y salsa de chocolate" },
+              { name: "Copa Paraíso", price: "$15.800", desc: "Helado de vainilla, chocolate y frutos del bosque, chantilly, nueces, barquillo y salsa de chocolate", badge: "Especial", highlight: true },
+              { name: "Brownie con Helado", price: "$14.800", desc: "Brownie caliente con helado de vainilla y chantilly" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "tragos-cervezas",
+        tab: "Tragos & Cervezas",
+        type: "menu",
+        sections: [
+          {
+            title: "Tragos",
+            subtitle: "Licores servidos al gusto",
+            icon: "liqueur",
+            items: [
+              { name: "Baileys", price: "$21.500" },
+              { name: "Ron Viejo de Caldas", price: "$13.800" },
+              { name: "Aguardiente", price: "$11.800" },
+              { name: "Tequila Olmeca", price: "$21.800" },
+              { name: "Whisky Old Parr / Buchanan's", price: "$29.500" },
+              { name: "Brandy Domecq", price: "$13.800" },
+              { name: "Crema de Ron Cheers", price: "$16.200" }
+            ]
+          },
+          {
+            title: "Cervezas",
+            subtitle: "Bien frías o micheladas",
+            icon: "beer",
+            items: [
+              { name: "Nacional", price: "$10.200" },
+              { name: "Importada", price: "$13.200" },
+              { name: "Artesanal", price: "$12.800" },
+              { name: "Michelada Nacional", price: "$11.200" },
+              { name: "Michelada Importada", price: "$14.200" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "cocteles",
+        tab: "Cócteles",
+        type: "menu",
+        sections: [
+          {
+            title: "Cócteles",
+            subtitle: "Preparados al momento en nuestra barra",
+            icon: "cocktail",
+            items: [
+              { name: "Margarita", price: "$30.800", desc: "Tequila, triple sec y jugo de limón" },
+              { name: "Fast Sweet", price: "$30.500", desc: "Trago corto de amaretto, Baileys y whisky" },
+              { name: "Cosmopolitan", price: "$28.800", desc: "Vodka, triple sec y jugo de arándanos" },
+              { name: "Alexander", price: "$30.800", desc: "Baileys, brandy y helado de vainilla" },
+              { name: "Martini Chocolate", price: "$30.500", desc: "Vodka, licor de cacao, Baileys y salsa de chocolate" },
+              { name: "Daiquirí de Fresa", price: "$28.800", desc: "Ron blanco, triple sec, granadina y zumo de fresa" },
+              { name: "Gin Tonic", price: "$26.500", desc: "Ginebra, agua tónica y rodajas de limón" },
+              { name: "Ensueño de Café", price: "$21.800", desc: "Café, bola de helado de vainilla y Baileys", badge: "De la casa", highlight: true }
+            ]
+          }
+        ]
+      },
+      { id: "cierre", tab: "Info", type: "backcover" }
+    ];
+
+    /* =====================================================================
+      RENDERIZADO VERTICAL CONTINUO Y NAVEGACIÓN POR ANCLAS
+      ===================================================================== */
+    const tabsBar = document.getElementById("tabsBar");
+    const menuStream = document.getElementById("menuStream");
+    const btnHome = document.getElementById("btnHome");
+    const btnToTop = document.getElementById("btnToTop");
+
+    function renderAllSections() {
+      menuStream.innerHTML = MENU_PAGES.map((page, index) => {
+        if (page.type === "cover") {
+          return `
+            <section class="paper-card cover-card" id="sec-${page.id}" data-page-id="${page.id}">
+              <div class="page-frame"></div>
+              <div class="card-inner">
+                <div class="cover-logo-ring">
+                  ${renderSealSVG('cover')}
+                </div>
+                <div>
+                  <h1 class="cover-title">Plaza Café</h1>
+                  <div class="cover-ornament">✦</div>
+                  <p class="cover-tagline">Juntos creamos una experiencia única</p>
+                  <div class="cover-meta">
+                    <span style="display:inline-flex;align-items:center;gap:4px;">${ICONS.pin}<span>C.C. Fundadores</span></span>
+                    <span>·</span>
+                    <span>Desde 2006</span>
+                  </div>
+                </div>
+                <div style="width:100%; display:flex; flex-direction:column; align-items:center;">
+                  <button class="cover-cta" type="button" data-scroll-to="sec-cafes">
+                    <span>Menú</span>
+                    ${ICONS.arrowRight}
+                  </button>
+                </div>
+              </div>
+              <div class="swipe-hint" aria-hidden="true">${ICONS.swipe}<span>Desliza</span></div>
+            </section>
+          `;
+        }
+
+        if (page.type === "backcover") {
+          return `
+            <section class="paper-card" id="sec-${page.id}" data-page-id="${page.id}">
+              <div class="page-frame"></div>
+              <div class="card-inner">
+                <div class="backcover-wrap">
+                  <div class="backcover-logo">
+                    ${renderSealSVG('back')}
+                  </div>
+                  <h2 class="backcover-title">¡Gracias por elegirnos!</h2>
+                  <p class="backcover-text">
+                    Cada taza cuenta una historia desde 2006. Pregunta a nuestro equipo por sugerencias del día o combinaciones especiales.
+                  </p>
+                  <div class="info-card">
+                    <div><strong>Ubicación:</strong> Centro Comercial Fundadores</div>
+                    <div><strong>Especialidad:</strong> Café 100% Colombiano &amp; Bar</div>
+                    <div><strong>Precios:</strong> En pesos colombianos (COP)</div>
+                  </div>
+                  <button class="btn-outline" type="button" data-scroll-to="sec-portada">
+                    ${ICONS.refresh}
+                    <span>Volver al inicio</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        const sectionsHTML = page.sections.map((sec, sIdx) => {
+          const itemsHTML = sec.items.map((item, idx) => {
+            const itemId = `item-${index}-${sIdx}-${idx}`;
+            const badge = item.badge ? `<span class="item-badge">${item.badge}</span>` : "";
+            const desc = item.desc ? `<div class="item-desc">${item.desc}</div>` : "";
+
+            if (item.variants) {
+              const chips = item.variants.map(v =>
+                `<span class="variant-chip">${v.label} <span>${v.price}</span></span>`
+              ).join("");
+              return `
+                <div class="menu-item ${item.highlight ? 'highlight' : ''}" id="${itemId}">
+                  <div class="item-row">
+                    <div class="item-name-wrap">
+                      <span class="item-name">${item.name}</span>${badge}
+                    </div>
+                  </div>
+                  ${desc}
+                  <div class="item-variants">${chips}</div>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="menu-item ${item.highlight ? 'highlight' : ''}" id="${itemId}">
+                <div class="item-row">
+                  <div class="item-name-wrap">
+                    <span class="item-name">${item.name}</span>${badge}
+                  </div>
+                  <span class="item-dots" aria-hidden="true"></span>
+                  <span class="item-price">${item.price}</span>
+                </div>
+                ${desc}
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="section-block">
+              <div class="section-header">
+                <div class="section-icon" aria-hidden="true">${ICONS[sec.icon] || ""}</div>
+                <div class="section-title-group">
+                  <h2 class="section-title">${sec.title}</h2>
+                  ${sec.subtitle ? `<p class="section-subtitle">${sec.subtitle}</p>` : ""}
+                </div>
+              </div>
+              <div class="menu-list">${itemsHTML}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="paper-card" id="sec-${page.id}" data-page-id="${page.id}">
+            <div class="page-frame"></div>
+            <div class="card-inner">
+              ${sectionsHTML}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function buildTabs() {
+      tabsBar.innerHTML = MENU_PAGES.map((p, i) => `
+        <button class="tab-pill ${i === 0 ? 'active' : ''}" type="button" data-target="sec-${p.id}" data-page-id="${p.id}">${p.tab}</button>
+      `).join("");
+
+      tabsBar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-pill");
+        if (!btn) return;
+        scrollToElement(btn.dataset.target);
+        setActiveTab(btn.dataset.pageId);
+      });
+    }
+
+    function setActiveTab(pageId) {
+      const pills = tabsBar.querySelectorAll(".tab-pill");
+      pills.forEach(pill => {
+        const isActive = pill.dataset.pageId === pageId;
+        pill.classList.toggle("active", isActive);
+        if (isActive) {
+          pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+    }
+
+    function scrollToElement(elId) {
+      if (elId === "sec-portada") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const el = document.getElementById(elId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function focusItem(itemId) {
+      const el = document.getElementById(itemId);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("flash-match");
+      void el.offsetWidth;
+      el.classList.add("flash-match");
+    }
+
+    // Actualizar pestaña activa según la sección visible al hacer scroll
+    function initScrollSpy() {
+      const sections = document.querySelectorAll(".paper-card[data-page-id]");
+      if (!("IntersectionObserver" in window)) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveTab(entry.target.dataset.pageId);
+          }
+        });
+      }, {
+        rootMargin: "-110px 0px -65% 0px",
+        threshold: 0
+      });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    // Botones de acción dentro del flujo
+    menuStream.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-scroll-to]");
+      if (!trigger) return;
+      scrollToElement(trigger.dataset.scrollTo);
+    });
+
+    btnHome.addEventListener("click", () => scrollToElement("sec-portada"));
+    btnToTop.addEventListener("click", () => scrollToElement("sec-portada"));
+
+    window.addEventListener("scroll", () => {
+      btnToTop.classList.toggle("visible", window.scrollY > 360);
+    }, { passive: true });
+
+    /* =====================================================================
+      BUSCADOR RÁPIDO DE PRODUCTOS
+      ===================================================================== */
+    const searchModal = document.getElementById("searchModal");
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+    const btnOpenSearch = document.getElementById("btnOpenSearch");
+    const btnCloseSearch = document.getElementById("btnCloseSearch");
+
+    const flatCatalog = [];
+    MENU_PAGES.forEach((page, pIdx) => {
+      if (!page.sections) return;
+      page.sections.forEach((sec, sIdx) => {
+        sec.items.forEach((item, iIdx) => {
+          const priceLabel = item.variants
+            ? item.variants.map(v => `${v.label}: ${v.price}`).join(" · ")
+            : item.price;
+          flatCatalog.push({
+            pageId: page.id,
+            itemId: `item-${pIdx}-${sIdx}-${iIdx}`,
+            category: sec.title,
+            name: item.name,
+            desc: item.desc || "",
+            price: priceLabel,
+            haystack: normalizeText(`${item.name} ${item.desc || ""} ${sec.title}`)
+          });
+        });
+      });
+    });
+
+    function normalizeText(str) {
+      return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderSearch(query) {
+      const q = normalizeText(query.trim());
+      if (!q) {
+        searchResults.innerHTML = `<div class="search-empty">Escribe un producto o ingrediente (ej: <strong>Manizaleño</strong>, <strong>Milo</strong>, <strong>Baileys</strong>, <strong>Torta</strong>).</div>`;
+        return;
+      }
+      const hits = flatCatalog.filter(x => x.haystack.includes(q));
+      if (!hits.length) {
+        searchResults.innerHTML = `<div class="search-empty">No encontramos productos con "<strong>${query}</strong>".</div>`;
+        return;
+      }
+      searchResults.innerHTML = hits.map(hit => `
+        <div class="search-hit" data-page-id="${hit.pageId}" data-item="${hit.itemId}">
+          <div>
+            <div class="search-hit-cat">${hit.category}</div>
+            <div class="search-hit-name">${hit.name}</div>
+            ${hit.desc ? `<div class="search-hit-desc">${hit.desc}</div>` : ""}
+          </div>
+          <div class="search-hit-price">${hit.price}</div>
+        </div>
+      `).join("");
+    }
+
+    function openSearch() {
+      searchModal.classList.add("open");
+      renderSearch(searchInput.value);
+      setTimeout(() => searchInput.focus(), 120);
+    }
+
+    function closeSearch() {
+      searchModal.classList.remove("open");
+    }
+
+    btnOpenSearch.addEventListener("click", openSearch);
+    btnCloseSearch.addEventListener("click", closeSearch);
+    searchModal.addEventListener("click", (e) => {
+      if (e.target === searchModal) closeSearch();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && searchModal.classList.contains("open")) closeSearch();
+    });
+    searchInput.addEventListener("input", (e) => renderSearch(e.target.value));
+    searchResults.addEventListener("click", (e) => {
+      const row = e.target.closest(".search-hit");
+      if (!row) return;
+      const itemId = row.dataset.item;
+      const pageId = row.dataset.pageId;
+      closeSearch();
+      setActiveTab(pageId);
+      setTimeout(() => focusItem(itemId), 120);
+    });
+
+    // Inicializar carta
+    buildTabs();
+    renderAllSections();
+    initScrollSpy();
+  </script>
+</body>
+</html>
