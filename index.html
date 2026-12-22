@@ -7,30 +7,24 @@
   <meta name="description" content="Carta digital interactiva de Plaza Café · Café 100% Colombiano · C.C. Fundadores, Manizales." />
   <title>Plaza Café · Carta Digital</title>
 
-  <!-- Tipografía Editorial Vintage Café -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      /* Paleta oficial de Plaza Café */
       --bg-table: #192927;
       --bg-table-deep: #101B19;
       --paper-light: #F7F1E7;
       --paper-base: #F2E9DB;
-      --paper-edge: #E3D6C1;
       --paper-border: #D2C2A8;
       --ink-dark: #1B1816;
       --ink-body: #3A332E;
       --ink-muted: #6F645B;
       --teal: #2A504A;
-      --teal-dark: #1F3D38;
-      --teal-soft: rgba(42, 80, 74, 0.10);
+      --teal-dark: #123733;
       --terracotta: #8F5238;
-      --terracotta-soft: rgba(143, 82, 56, 0.12);
       --gold: #B68A4C;
-      --gold-soft: rgba(182, 138, 76, 0.18);
 
       --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
       --font-category: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -38,7 +32,7 @@
 
       --topbar-h: 54px;
       --tabs-h: 44px;
-      --radius-card: 16px;
+      --radius-card: 18px;
     }
 
     * {
@@ -64,7 +58,6 @@
       background-attachment: fixed;
     }
 
-    /* Cabecera fija superior */
     .sticky-chrome {
       position: sticky;
       top: 0;
@@ -157,7 +150,6 @@
       flex-shrink: 0;
     }
 
-    /* Índice rápido de secciones (pestañas deslizables) */
     .tabs-bar {
       height: var(--tabs-h);
       display: flex;
@@ -199,7 +191,6 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
     }
 
-    /* Contenedor vertical principal */
     .menu-stream {
       width: 100%;
       max-width: 540px;
@@ -210,7 +201,6 @@
       gap: 16px;
     }
 
-    /* Tarjeta editorial con estética de papel artesanal */
     .paper-card {
       position: relative;
       border-radius: var(--radius-card);
@@ -230,9 +220,12 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.25;
-      background-image: radial-gradient(rgba(111, 100, 91, 0.22) 0.55px, transparent 0.55px);
-      background-size: 16px 16px;
+      opacity: 0.28;
+      background-image:
+        radial-gradient(rgba(143, 82, 56, 0.08) 0.7px, transparent 0.7px),
+        radial-gradient(rgba(182, 138, 76, 0.09) 0.9px, transparent 0.9px);
+      background-size: 18px 18px, 29px 29px;
+      background-position: 0 0, 11px 7px;
       z-index: 0;
     }
 
@@ -251,12 +244,17 @@
       padding: 18px 18px 20px;
     }
 
-    /* PORTADA (Hero vertical) */
+    /* PORTADA */
     .cover-card {
+      background:
+        radial-gradient(circle at 85% 12%, rgba(182, 138, 76, 0.07), transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(42, 80, 74, 0.06), transparent 45%),
+        linear-gradient(180deg, var(--paper-light) 0%, var(--paper-base) 100%);
       min-height: calc(100dvh - var(--topbar-h) - var(--tabs-h) - 28px);
       max-height: 760px;
       display: flex;
       flex-direction: column;
+      isolation: isolate;
     }
 
     .cover-card .card-inner {
@@ -266,7 +264,7 @@
       align-items: center;
       justify-content: space-evenly;
       text-align: center;
-      padding: 28px 18px 34px;
+      padding: 36px 24px 40px;
       gap: 14px;
     }
 
@@ -274,19 +272,58 @@
       width: 100%;
     }
 
-    .cover-logo-ring {
-      position: relative;
-      width: 184px;
-      height: 184px;
-      border-radius: 50%;
-      padding: 6px;
-      background: linear-gradient(145deg, var(--gold), var(--terracotta));
-      box-shadow:
-        0 14px 32px rgba(27, 24, 22, 0.22),
-        0 0 0 6px rgba(182, 138, 76, 0.16);
+    .cover-title {
+      font-family: var(--font-sans);
+      font-size: clamp(2.15rem, 8vw, 2.85rem);
+      font-weight: 500;
+      color: var(--ink-dark);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .cover-ornament {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 12px;
+      width: 72%;
+      margin: 12px auto 0;
+      color: #8B552B;
+    }
+
+    .cover-ornament::before,
+    .cover-ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(182, 138, 76, 0.78));
+    }
+
+    .cover-ornament::after {
+      background: linear-gradient(270deg, transparent, rgba(182, 138, 76, 0.78));
+    }
+
+    .cover-bean {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cover-logo-ring {
+      position: relative;
+      z-index: 2;
+      width: 214px;
+      height: 214px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(27, 24, 22, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper-light);
     }
 
     .cover-logo-ring svg {
@@ -295,48 +332,12 @@
       display: block;
     }
 
-    .cover-title {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--ink-dark);
-      line-height: 1.1;
-      letter-spacing: 0.3px;
-    }
-
-    .cover-ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 72%;
-      margin: 10px auto 0;
-      color: var(--terracotta);
-    }
-
-    .cover-ornament::before,
-    .cover-ornament::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    .cover-bean {
-      width: 20px;
-      height: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
     .cover-tagline {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 15px;
-      color: var(--terracotta);
-      max-width: 280px;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      max-width: 300px;
       line-height: 1.4;
       margin: 0 auto;
     }
@@ -348,30 +349,34 @@
       justify-content: center;
       gap: 6px 12px;
       font-size: 11.5px;
-      color: var(--ink-dark);
+      color: var(--ink-body);
       font-weight: 600;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .cover-cta {
       width: 100%;
-      max-width: 260px;
-      padding: 13px 20px;
+      max-width: 240px;
+      padding: 14px 24px;
       border-radius: 999px;
       border: none;
-      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      background: var(--teal-dark);
       color: var(--paper-light);
       font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(31, 61, 56, 0.34);
-      transition: transform 0.18s, box-shadow 0.18s;
+      box-shadow: 0 10px 22px rgba(18, 55, 51, 0.28);
+      transition: transform 0.18s, background 0.18s;
+    }
+
+    .cover-cta:hover {
+      background: #0C2623;
     }
 
     .cover-cta:active {
@@ -399,7 +404,10 @@
       50% { transform: translateY(-3px); }
     }
 
-    /* Bloques de categoría y productos */
+    .section-block {
+      scroll-margin-top: calc(var(--topbar-h) + var(--tabs-h) + 18px);
+    }
+
     .section-block + .section-block {
       margin-top: 22px;
       padding-top: 18px;
@@ -464,7 +472,6 @@
       margin-top: 3px;
     }
 
-    /* Lista de ítems de menú */
     .menu-list {
       display: flex;
       flex-direction: column;
@@ -537,107 +544,182 @@
       margin-top: 3px;
     }
 
-    /* Variantes de precio */
     .item-variants {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      flex-direction: column;
+      gap: 5px;
       margin-top: 6px;
     }
 
     .variant-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(42, 80, 74, 0.08);
-      border: 1px solid rgba(42, 80, 74, 0.18);
-      font-size: 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+      font-size: 13.4px;
       font-weight: 600;
-      color: var(--teal-dark);
+      color: var(--ink-body);
+    }
+
+    .variant-chip::after {
+      content: "";
+      flex: 1;
+      order: 1;
+      border-bottom: 1.5px dotted rgba(111, 100, 91, 0.35);
+      min-width: 14px;
+      transform: translateY(-3px);
     }
 
     .variant-chip span {
+      order: 2;
       color: var(--terracotta);
+      font-size: 14.8px;
       font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.2px;
     }
 
-    /* Cierre / Info */
+    .backcover-card {
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .backcover-card .card-inner {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 24px 38px;
+    }
+
     .backcover-wrap {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 14px;
-      padding: 12px 6px 8px;
+      gap: 12px;
     }
 
-    .backcover-logo {
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    .backcover-greeting {
+      font-family: var(--font-category);
+      font-style: italic;
+      font-size: clamp(1.85rem, 6.2vw, 2.3rem);
+      font-weight: 600;
+      color: var(--ink-dark);
+      line-height: 1.15;
     }
 
     .backcover-title {
       font-family: var(--font-category);
-      font-size: 30px;
+      font-size: clamp(2.15rem, 7.2vw, 2.65rem);
       font-weight: 700;
       color: var(--ink-dark);
-      line-height: 1.08;
+      line-height: 1.05;
+      letter-spacing: 0.2px;
+      margin-top: -4px;
+    }
+
+    .backcover-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 56%;
+      color: #8B552B;
+      margin: 2px 0;
+    }
+
+    .backcover-divider::before,
+    .backcover-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(182, 138, 76, 0.72));
+    }
+
+    .backcover-divider::after {
+      background: linear-gradient(270deg, transparent, rgba(182, 138, 76, 0.72));
+    }
+
+    .backcover-divider svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
     .backcover-text {
-      font-size: 13.5px;
-      color: var(--ink-body);
-      max-width: 300px;
-      line-height: 1.55;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      max-width: 270px;
+      line-height: 1.48;
+      margin-bottom: 4px;
     }
 
-    .info-card {
+    .backcover-logo {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink-dark);
+      box-shadow: 0 10px 24px rgba(27, 24, 22, 0.20);
+      margin: 2px 0;
+    }
+
+    .backcover-logo svg {
       width: 100%;
-      max-width: 320px;
-      background: rgba(247, 241, 231, 0.72);
-      border: 1.25px solid rgba(27, 24, 22, 0.22);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: var(--ink-body);
+      height: 100%;
+      display: block;
+    }
+
+    .backcover-location {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.35px;
+      margin-top: 2px;
     }
 
-    .info-card strong {
-      color: var(--ink-dark);
+    .backcover-location strong {
+      font-weight: 600;
+      color: var(--ink-body);
     }
 
     .btn-outline {
-      padding: 10px 20px;
+      margin-top: 10px;
+      padding: 11px 24px;
       border-radius: 999px;
-      border: 1.5px solid var(--teal);
-      background: transparent;
-      color: var(--teal-dark);
+      border: 1.25px solid rgba(111, 100, 91, 0.52);
+      background: rgba(255, 253, 249, 0.55);
+      color: var(--ink-dark);
       font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       transition: all 0.2s;
     }
 
     .btn-outline:hover {
-      background: var(--teal);
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
       color: var(--paper-light);
     }
 
-    /* Botón flotante para volver arriba */
     .btn-to-top {
       position: fixed;
       right: 16px;
@@ -647,7 +729,7 @@
       height: 44px;
       border-radius: 50%;
       border: 1px solid rgba(182, 138, 76, 0.55);
-      background: rgba(31, 61, 56, 0.94);
+      background: rgba(18, 55, 51, 0.94);
       color: var(--paper-light);
       display: flex;
       align-items: center;
@@ -670,7 +752,6 @@
       transform: scale(0.94);
     }
 
-    /* Modal de Búsqueda Rápida */
     .search-modal {
       position: fixed;
       inset: 0;
@@ -807,11 +888,11 @@
 
     @media (max-width: 380px) {
       .cover-logo-ring {
-        width: 152px;
-        height: 152px;
+        width: 178px;
+        height: 178px;
       }
       .cover-title {
-        font-size: 26px;
+        font-size: 2rem;
       }
       .section-title {
         font-size: 22px;
@@ -823,7 +904,6 @@
   </style>
 </head>
 <body>
-  <!-- Cabecera fija -->
   <div class="sticky-chrome">
     <header class="topbar">
       <div class="brand-mini" id="btnHome" title="Volver al inicio">
@@ -852,17 +932,14 @@
     <nav class="tabs-bar" id="tabsBar" aria-label="Secciones de la carta"></nav>
   </div>
 
-  <!-- Flujo vertical continuo de la carta -->
   <main class="menu-stream" id="menuStream"></main>
 
-  <!-- Botón flotante para volver arriba -->
   <button class="btn-to-top" id="btnToTop" type="button" aria-label="Volver arriba">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18 15l-6-6-6 6"></path>
     </svg>
   </button>
 
-  <!-- Modal de Buscador -->
   <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Buscar productos">
     <div class="search-panel">
       <div class="search-input-row">
@@ -884,37 +961,34 @@
 
   <script>
     /* =====================================================================
-      EMBLEMA CIRCULAR VINTAGE EN SVG (NEGRO #1B1816 / CREMA #F7F1E7)
+      EMBLEMA CIRCULAR VECTORIAL (Sin textos secundarios, con cartela)
       ===================================================================== */
-    function renderSealSVG(uid) {
+    function renderSealSVG() {
+      const gradId = "sealOuterGrad_" + Math.random().toString(36).slice(2, 8);
       return `
         <svg viewBox="0 0 240 240" role="img" aria-label="Emblema oficial Plaza Café">
           <defs>
-            <path id="topArc-${uid}" d="M 38,120 A 82,82 0 1,1 202,120" />
-            <path id="bottomArc-${uid}" d="M 44,126 A 76,76 0 0,0 196,126" />
+            <linearGradient id="${gradId}" x1="15%" y1="5%" x2="85%" y2="95%">
+              <stop offset="0%" stop-color="#C48A5A" />
+              <stop offset="52%" stop-color="#8F5238" />
+              <stop offset="100%" stop-color="#5B3322" />
+            </linearGradient>
           </defs>
-          <circle cx="120" cy="120" r="116" fill="#1B1816" />
-          <circle cx="120" cy="120" r="108" fill="none" stroke="#F7F1E7" stroke-width="2" />
-          <circle cx="120" cy="120" r="102" fill="none" stroke="#F7F1E7" stroke-width="0.9" opacity="0.85" />
-
-          <text fill="#F7F1E7" font-family="'Playfair Display', Georgia, serif" font-size="14" font-weight="700" letter-spacing="1.1">
-            <textPath href="#topArc-${uid}" startOffset="50%" text-anchor="middle">Café 100% Colombiano</textPath>
-          </text>
-
-          <text fill="#F7F1E7" font-family="'Playfair Display', Georgia, serif" font-size="14.5" font-weight="600" letter-spacing="2">
-            <textPath href="#bottomArc-${uid}" startOffset="50%" text-anchor="middle">Desde 2006</textPath>
-          </text>
-
+          <circle cx="120" cy="120" r="120" fill="url(#${gradId})" />
+          <circle cx="120" cy="120" r="108" fill="#1B1816" />
+          <circle cx="120" cy="120" r="102" fill="none" stroke="#EAE0CF" stroke-width="3.2" />
+          <circle cx="120" cy="120" r="97.8" fill="none" stroke="#EAE0CF" stroke-width="1.9" />
+          <circle cx="120" cy="120" r="94.2" fill="none" stroke="#1B1816" stroke-width="2.4" />
           <g transform="translate(0, 2)">
             <path
-              d="M 26,95 L 92,95 C 97,95 101,81 120,81 C 139,81 143,95 148,95 L 214,95 C 218,95 220,101 220,118 C 220,135 218,141 214,141 L 148,141 C 143,141 139,155 120,155 C 101,155 97,141 92,141 L 26,141 C 22,141 20,135 20,118 C 20,101 22,95 26,95 Z"
-              fill="#1B1816" stroke="#F7F1E7" stroke-width="2"
+              d="M 24,99 L 91,99 C 98,99 103,82 120,82 C 137,82 142,99 149,99 L 216,99 C 221,99 224,104 224,118 C 224,132 221,137 216,137 L 149,137 C 142,137 137,154 120,154 C 103,154 98,137 91,137 L 24,137 C 19,137 16,132 16,118 C 16,104 19,99 24,99 Z"
+              fill="#1B1816" stroke="#EAE0CF" stroke-width="4.2" stroke-linejoin="round"
             />
             <path
-              d="M 31,100 L 95,100 C 100,100 104,87 120,87 C 136,87 140,100 145,100 L 209,100 C 212,100 214,105 214,118 C 214,131 212,136 209,136 L 145,136 C 140,136 136,149 120,149 C 104,149 100,136 95,136 L 31,136 C 28,136 26,131 26,118 C 26,105 28,100 31,100 Z"
-              fill="none" stroke="#B68A4C" stroke-width="1" opacity="0.9"
+              d="M 29,104 L 94,104 C 100,104 105,89 120,89 C 135,89 140,104 146,104 L 211,104 C 215,104 217,108 217,118 C 217,128 215,132 211,132 L 146,132 C 140,132 135,147 120,147 C 105,147 100,132 94,132 L 29,132 C 25,132 23,128 23,118 C 23,108 25,104 29,104 Z"
+              fill="none" stroke="#8F5238" stroke-width="1.8" stroke-linejoin="round"
             />
-            <text x="120" y="128" text-anchor="middle" fill="#F7F1E7" font-family="'Playfair Display', Georgia, serif" font-size="31" font-weight="800" letter-spacing="0.4">
+            <text x="120" y="128" text-anchor="middle" fill="#EAE0CF" font-family="'Playfair Display', Georgia, serif" font-size="31" font-weight="700" letter-spacing="0.4">
               Plaza Café
             </text>
           </g>
@@ -922,9 +996,6 @@
       `;
     }
 
-    /* =====================================================================
-      ICONOGRAFÍA VECTORIAL SVG MINIMALISTA EN NEGRO (#1B1816) — CERO EMOJIS
-      ===================================================================== */
     const ICONS = {
       pin: `<svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>`,
       swipe: `<svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7l4-4 4 4"/><path d="M8 17l4 4 4-4"/></svg>`,
@@ -943,19 +1014,16 @@
       cocktail: `<svg viewBox="0 0 24 24" fill="none" stroke="#1B1816" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14l-7 8.5L5 4Z"/><path d="M12 12.5V21"/><path d="M8 21h8"/><path d="M8.2 7.5h7.6"/></svg>`
     };
 
-    /* =====================================================================
-      DATOS DE LA CARTA DE PLAZA CAFÉ (10 SECCIONES · 90 PRODUCTOS)
-      ===================================================================== */
     const MENU_PAGES = [
       { id: "portada", tab: "Portada", type: "cover" },
       {
         id: "cafes",
-        tab: "Cafés",
+        tab: "Cafés Calientes",
         type: "menu",
         sections: [
           {
+            id: "sec-cafes-calientes",
             title: "Cafés Calientes",
-            subtitle: "Café 100% Colombiano preparado al instante",
             icon: "coffee",
             items: [
               { name: "Espresso", price: "$6.900" },
@@ -981,12 +1049,13 @@
       },
       {
         id: "cafes-especiales",
-        tab: "Licor & Fríos",
+        tab: "Cafés con Licor",
+        targetId: "sec-cafes-con-licor",
         type: "menu",
         sections: [
           {
+            id: "sec-cafes-con-licor",
             title: "Cafés con Licor",
-            subtitle: "El equilibrio perfecto entre café y destilados",
             icon: "liqueur",
             items: [
               { name: "Cappuccino con Licor", price: "$16.600", desc: "Con brandy, whisky, amaretto, Baileys, ron o Cheers" },
@@ -995,8 +1064,8 @@
             ]
           },
           {
+            id: "sec-cafes-frios",
             title: "Cafés Fríos",
-            subtitle: "Refrescantes con todo el aroma del espresso",
             icon: "icedCoffee",
             items: [
               { name: "Americano Frío", price: "$8.200", desc: "Café espresso y hielo" },
@@ -1009,12 +1078,13 @@
       },
       {
         id: "bebidas",
-        tab: "Calientes & Frías",
+        tab: "Bebidas Calientes",
+        targetId: "sec-bebidas-calientes",
         type: "menu",
         sections: [
           {
+            id: "sec-bebidas-calientes",
             title: "Bebidas Calientes",
-            subtitle: "Tradicionales y reconfortantes",
             icon: "hotDrink",
             items: [
               { name: "Milo", price: "$9.200" },
@@ -1028,8 +1098,8 @@
             ]
           },
           {
+            id: "sec-refrescantes",
             title: "Refrescantes",
-            subtitle: "Limonadas, jugos naturales y bebidas frías",
             icon: "refreshing",
             items: [
               { name: "Milo Frío", price: "$11.200" },
@@ -1055,12 +1125,12 @@
       },
       {
         id: "granizados",
-        tab: "Granizados",
+        tab: "Granizados y Malteadas",
         type: "menu",
         sections: [
           {
+            id: "sec-granizados-malteadas",
             title: "Granizados & Malteadas",
-            subtitle: "Cremosos, frutales y con opción de licor",
             icon: "frappe",
             items: [
               { name: "Glaciar", price: "$13.200", desc: "Combinación de malteada y granizado de fruta" },
@@ -1077,12 +1147,12 @@
       },
       {
         id: "panaderia",
-        tab: "Panadería",
+        tab: "Panadería y Pastelería",
         type: "menu",
         sections: [
           {
+            id: "sec-panaderia-pasteleria",
             title: "Panadería & Pastelería",
-            subtitle: "El acompañamiento ideal para tu café",
             icon: "bakery",
             items: [
               { name: "Torta de Piña", price: "$10.200" },
@@ -1109,8 +1179,8 @@
         type: "menu",
         sections: [
           {
+            id: "sec-helados",
             title: "Helados",
-            subtitle: "Copas generosas y clásicos con helado de vainilla",
             icon: "icecream",
             items: [
               { name: "Affogato", price: "$13.800", desc: "Café espresso y bola de helado de vainilla" },
@@ -1125,12 +1195,13 @@
       },
       {
         id: "tragos-cervezas",
-        tab: "Tragos & Cervezas",
+        tab: "Tragos",
+        targetId: "sec-tragos",
         type: "menu",
         sections: [
           {
+            id: "sec-tragos",
             title: "Tragos",
-            subtitle: "Licores servidos al gusto",
             icon: "liqueur",
             items: [
               { name: "Baileys", price: "$21.500" },
@@ -1143,8 +1214,8 @@
             ]
           },
           {
+            id: "sec-cervezas",
             title: "Cervezas",
-            subtitle: "Bien frías o micheladas",
             icon: "beer",
             items: [
               { name: "Nacional", price: "$10.200" },
@@ -1162,8 +1233,8 @@
         type: "menu",
         sections: [
           {
+            id: "sec-cocteles",
             title: "Cócteles",
-            subtitle: "Preparados al momento en nuestra barra",
             icon: "cocktail",
             items: [
               { name: "Margarita", price: "$30.800", desc: "Tequila, triple sec y jugo de limón" },
@@ -1181,9 +1252,6 @@
       { id: "cierre", tab: "Info", type: "backcover" }
     ];
 
-    /* =====================================================================
-      RENDERIZADO VERTICAL CONTINUO Y NAVEGACIÓN POR ANCLAS
-      ===================================================================== */
     const tabsBar = document.getElementById("tabsBar");
     const menuStream = document.getElementById("menuStream");
     const btnHome = document.getElementById("btnHome");
@@ -1194,7 +1262,6 @@
         if (page.type === "cover") {
           return `
             <section class="paper-card cover-card" id="sec-${page.id}" data-page-id="${page.id}">
-              <div class="page-frame"></div>
               <div class="card-inner">
                 <div class="cover-header">
                   <h1 class="cover-title">Plaza Café</h1>
@@ -1202,8 +1269,8 @@
                     <span class="cover-bean">${ICONS.coffeeBean}</span>
                   </div>
                 </div>
-                <div class="cover-logo-ring">
-                  ${renderSealSVG('cover')}
+                <div class="cover-logo-ring" aria-label="Logo Plaza Café">
+                  ${renderSealSVG()}
                 </div>
                 <div>
                   <p class="cover-tagline">Juntos creamos una experiencia única</p>
@@ -1227,20 +1294,23 @@
 
         if (page.type === "backcover") {
           return `
-            <section class="paper-card" id="sec-${page.id}" data-page-id="${page.id}">
+            <section class="paper-card backcover-card" id="sec-${page.id}" data-page-id="${page.id}">
               <div class="page-frame"></div>
               <div class="card-inner">
                 <div class="backcover-wrap">
-                  <div class="backcover-logo">
-                    ${renderSealSVG('back')}
-                  </div>
-                  <h2 class="backcover-title">¡Gracias por elegirnos!</h2>
+                  <p class="backcover-greeting">¡Gracias por elegirnos!</p>
+                  <h2 class="backcover-title">Plaza Café</h2>
+                  <div class="backcover-divider" aria-hidden="true">${ICONS.coffeeBean}</div>
                   <p class="backcover-text">
-                    Cada taza cuenta una historia desde 2006.
+                    Donde cada producto tiene una historia para contar.
                   </p>
-                  <div class="info-card">
-                    <div><strong>Ubicación:</strong> Centro Comercial Fundadores</div>
-                    <div><strong>Especialidad:</strong> Café 100% Colombiano &amp; Bar</div>
+                  <div class="backcover-logo">
+                    ${renderSealSVG()}
+                  </div>
+                  <div class="backcover-divider" aria-hidden="true">${ICONS.coffeeBean}</div>
+                  <div class="backcover-location">
+                    <strong>Centro Comercial Fundadores</strong>
+                    <span>Manizales</span>
                   </div>
                   <button class="btn-outline" type="button" data-scroll-to="sec-portada">
                     ${ICONS.refresh}
@@ -1289,7 +1359,7 @@
           }).join("");
 
           return `
-            <div class="section-block">
+            <div class="section-block" id="${sec.id || ''}">
               <div class="section-header">
                 <div class="section-icon" aria-hidden="true">${ICONS[sec.icon] || ""}</div>
                 <div class="section-title-group">
@@ -1313,9 +1383,25 @@
       }).join("");
     }
 
+    const NAV_TABS = [
+      { label: "Portada", target: "sec-portada", pageId: "portada" },
+      { label: "Cafés Calientes", target: "sec-cafes", pageId: "cafes" },
+      { label: "Cafés con Licor", target: "sec-cafes-con-licor", pageId: "cafes-especiales" },
+      { label: "Cafés Fríos", target: "sec-cafes-frios", pageId: "cafes-especiales" },
+      { label: "Bebidas Calientes", target: "sec-bebidas-calientes", pageId: "bebidas" },
+      { label: "Refrescantes", target: "sec-refrescantes", pageId: "bebidas" },
+      { label: "Granizados y Malteadas", target: "sec-granizados", pageId: "granizados" },
+      { label: "Panadería y Pastelería", target: "sec-panaderia", pageId: "panaderia" },
+      { label: "Helados", target: "sec-helados", pageId: "helados" },
+      { label: "Tragos", target: "sec-tragos", pageId: "tragos-cervezas" },
+      { label: "Cervezas", target: "sec-cervezas", pageId: "tragos-cervezas" },
+      { label: "Cócteles", target: "sec-cocteles", pageId: "cocteles" },
+      { label: "Info", target: "sec-cierre", pageId: "cierre" }
+    ];
+
     function buildTabs() {
-      tabsBar.innerHTML = MENU_PAGES.map((p, i) => `
-        <button class="tab-pill ${i === 0 ? 'active' : ''}" type="button" data-target="sec-${p.id}" data-page-id="${p.id}">${p.tab}</button>
+      tabsBar.innerHTML = NAV_TABS.map((t, i) => `
+        <button class="tab-pill ${i === 0 ? 'active' : ''}" type="button" data-target="${t.target}" data-page-id="${t.pageId}">${t.label}</button>
       `).join("");
 
       tabsBar.addEventListener("click", (e) => {
@@ -1357,7 +1443,6 @@
       el.classList.add("flash-match");
     }
 
-    // Actualizar pestaña activa según la sección visible al hacer scroll
     function initScrollSpy() {
       const sections = document.querySelectorAll(".paper-card[data-page-id]");
       if (!("IntersectionObserver" in window)) return;
@@ -1376,7 +1461,6 @@
       sections.forEach(sec => observer.observe(sec));
     }
 
-    // Botones de acción dentro del flujo
     menuStream.addEventListener("click", (e) => {
       const trigger = e.target.closest("[data-scroll-to]");
       if (!trigger) return;
@@ -1390,9 +1474,6 @@
       btnToTop.classList.toggle("visible", window.scrollY > 360);
     }, { passive: true });
 
-    /* =====================================================================
-      BUSCADOR RÁPIDO DE PRODUCTOS
-      ===================================================================== */
     const searchModal = document.getElementById("searchModal");
     const searchInput = document.getElementById("searchInput");
     const searchResults = document.getElementById("searchResults");
@@ -1476,7 +1557,6 @@
       setTimeout(() => focusItem(itemId), 120);
     });
 
-    // Inicializar carta
     buildTabs();
     renderAllSections();
     initScrollSpy();
